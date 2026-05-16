@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>Search Payslip</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet">
+
+    <style>
+
+        body{
+            background:#eef4ff;
+            font-family:Arial, sans-serif;
+        }
+
+        .main-box{
+            background:white;
+            padding:30px;
+            border-radius:10px;
+        }
+
+        h2{
+            color:#0d6efd;
+            font-weight:bold;
+        }
+
+        table th{
+            background:#0d6efd;
+            color:white;
+            text-align:center;
+        }
+
+        table td{
+            text-align:center;
+            vertical-align:middle;
+        }
+
+        .btn-success{
+            background:#0d6efd;
+            border:none;
+        }
+
+        .btn-success:hover{
+            background:#0b5ed7;
+        }
+
+        .details-box{
+            background:#f8fbff;
+            border:1px solid #cfe2ff;
+            padding:20px;
+            margin-top:20px;
+            border-radius:8px;
+            display:none;
+        }
+
+        .details-title{
+            color:#0d6efd;
+            font-size:24px;
+            font-weight:bold;
+            margin-bottom:20px;
+        }
+
+        .detail-row{
+            margin-bottom:10px;
+        }
+
+        .detail-label{
+            font-weight:bold;
+            color:#0d6efd;
+        }
+
+       @media print {
+
+    body{
+        background:white;
+    }
+
+    .main-box{
+        display:none;
+    }
+
+    .no-print{
+        display:none;
+    }
+
+    #detailsBox{
+        display:block !important;
+        border:none;
+        margin-top:0;
+    }
+
+}
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+    <div class="main-box shadow">
+
+        <h2 class="mb-4">
+            Search Employee Payslip
+        </h2>
+
+        <div class="row no-print">
+
+            <div class="col-md-9">
+
+                <input
+                type="text"
+                id="search"
+                class="form-control"
+                placeholder="Enter Name or Person Number">
+
+            </div>
+
+            <div class="col-md-3">
+
+                <button
+                class="btn btn-primary w-100"
+                onclick="searchPayslip()">
+
+                    Search
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="table-responsive mt-4">
+
+            <table class="table table-bordered">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Name</th>
+                        <th>Person No</th>
+                        <th>Department</th>
+                        <th>Net Pay</th>
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="result">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- FULL PAYSLIP DETAILS -->
+
+<div class="container">
+
+    <div
+    id="detailsBox"
+    class="details-box">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <div>
+
+                <img
+                src="logo.png"
+                width="90">
+
+            </div>
+
+            <div class="text-center flex-grow-1">
+
+                <h2 class="m-0">
+                    NR SOFTECH (I) Pvt Ltd.
+                </h2>
+
+                <p class="m-0">
+                    Jammigadda, Hyderabad - 500077
+                </p>
+
+                <h4 class="text-primary mt-2">
+                    EMPLOYEE PAYSLIP
+                </h4>
+
+            </div>
+
+        </div>
+
+        <hr>
+
+        <div class="details-title">
+            Employee Details
+        </div>
+
+        <div class="row">
+
+            <div class="col-md-6">
+
+                <div class="detail-row">
+                    <span class="detail-label">Name :</span>
+                    <span id="d_name"></span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Designation :</span>
+                    <span id="d_designation"></span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Department :</span>
+                    <span id="d_department"></span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">DOJ :</span>
+                    <span id="d_doj"></span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">PF No :</span>
+                    <span id="d_pf"></span>
+                </div>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <div class="detail-row">
+                    <span class="detail-label">Person No :</span>
+                    <span id="d_pers"></span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">PAN :</span>
+                    <span id="d_pan"></span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">UAN :</span>
+                    <span id="d_uan"></span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Pay Period :</span>
+                    <span id="d_pay"></span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Paid Days :</span>
+                    <span id="d_days"></span>
+                </div>
+<div class="detail-row">
+    <span class="detail-label">Leave Days :</span>
+    <span id="d_leave_days"></span>
+</div>
+            </div>
+
+        </div>
+
+        <hr>
+
+        <div class="details-title">
+            Earnings / Taxes / Deductions
+        </div>
+
+        <table class="table table-bordered">
+
+            <thead>
+
+                <tr>
+
+                    <th>Particulars</th>
+                    <th>Current</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Basic Pay</td>
+                    <td id="d_basic"></td>
+                </tr>
+
+                <tr>
+                    <td>HRA</td>
+                    <td id="d_hra"></td>
+                </tr>
+
+                <tr>
+                    <td>Meal Coupon</td>
+                    <td id="d_meal"></td>
+                </tr>
+<tr>
+    <td>Transport Allowance</td>
+    <td id="d_transport"></td>
+</tr>
+                <tr>
+                    <td>Total Earnings</td>
+                    <td id="d_earnings"></td>
+                </tr>
+
+                <tr>
+                    <td>Income Tax</td>
+                    <td id="d_tax"></td>
+                </tr>
+
+                <tr>
+                    <td>PF Contribution</td>
+                    <td id="d_pfcontri"></td>
+                </tr>
+
+                <tr>
+                    <td>Professional Tax</td>
+                    <td id="d_prof"></td>
+                </tr>
+
+                <tr>
+                    <td>Medical Insurance</td>
+                    <td id="d_medical"></td>
+                </tr>
+
+                <tr>
+                    <td>Sodexo Deduction</td>
+                    <td id="d_sodexo"></td>
+                </tr>
+<tr>
+    <td>Leave Deduction</td>
+    <td id="d_leave_deduction"></td>
+</tr>
+                <tr>
+                    <td>Total Deductions</td>
+                    <td id="d_deduction"></td>
+                </tr>
+
+                <tr class="table-primary">
+
+                    <td>
+                        <b>NET PAY</b>
+                    </td>
+
+                    <td id="d_net"></td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+        <hr>
+
+        <div class="details-title">
+            Direct Deposit Information
+        </div>
+
+        <div class="row">
+
+            <div class="col-md-6">
+
+                <div class="detail-row">
+                    <span class="detail-label">Bank Name :</span>
+                    <span id="d_bank"></span>
+                </div>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <div class="detail-row">
+                    <span class="detail-label">Bank Account :</span>
+                    <span id="d_account"></span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="text-center mt-4 no-print">
+
+            <button
+            class="btn btn-success"
+            onclick="downloadPDF()">
+
+                Download PDF
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+async function searchPayslip(){
+
+    let search =
+    document.getElementById("search").value;
+
+    let response =
+    await fetch(
+    `http://localhost:3000/searchPayslip?search=${search}`
+    );
+
+    let data =
+    await response.json();
+
+    let rows = "";
+
+    data.forEach(emp => {
+
+        rows += `
+
+        <tr>
+
+            <td>${emp.name}</td>
+
+            <td>${emp.pers_no}</td>
+
+            <td>${emp.department}</td>
+
+            <td>${emp.net_pay}</td>
+
+            <td>
+
+                <button
+                class="btn btn-success btn-sm"
+                onclick='viewPayslip(${JSON.stringify(emp)})'>
+
+                    View Payslip
+
+                </button>
+
+            </td>
+
+        </tr>
+
+        `;
+
+    });
+
+    document.getElementById("result").innerHTML =
+    rows;
+
+}
+function formatDate(dateString){
+
+    let date = new Date(dateString);
+
+    let day =
+    String(date.getDate()).padStart(2, '0');
+
+    let month =
+    String(date.getMonth() + 1).padStart(2, '0');
+
+    let year =
+    date.getFullYear();
+
+    return `${day}/${month}/${year}`;
+}
+
+function viewPayslip(emp){
+
+    document.getElementById("detailsBox").style.display =
+    "block";
+
+
+    document.getElementById("d_name").innerText =
+    emp.name;
+
+    document.getElementById("d_designation").innerText =
+    emp.designation;
+
+    document.getElementById("d_department").innerText =
+    emp.department;
+
+    document.getElementById("d_doj").innerText =
+formatDate(emp.doj);
+
+    document.getElementById("d_pf").innerText =
+    emp.pf_no;
+
+    document.getElementById("d_pers").innerText =
+    emp.pers_no;
+
+    document.getElementById("d_pan").innerText =
+    emp.pan;
+
+    document.getElementById("d_uan").innerText =
+    emp.uan;
+
+    document.getElementById("d_pay").innerText =
+formatDate(emp.pay_from) +
+" to " +
+formatDate(emp.pay_to);
+
+    document.getElementById("d_days").innerText =
+    emp.paid_days;
+document.getElementById("d_leave_days").innerText =
+emp.leave_days;
+    document.getElementById("d_basic").innerText =
+    emp.basic_pay;
+
+    document.getElementById("d_hra").innerText =
+    emp.hra;
+
+    document.getElementById("d_meal").innerText =
+    emp.meal_coupon;
+document.getElementById("d_transport").innerText =
+emp.transport_allowance;
+    document.getElementById("d_earnings").innerText =
+    emp.total_earnings;
+
+    document.getElementById("d_tax").innerText =
+    emp.income_tax;
+
+    document.getElementById("d_pfcontri").innerText =
+    emp.pf_contribution;
+
+    document.getElementById("d_prof").innerText =
+    emp.prof_tax;
+
+    document.getElementById("d_medical").innerText =
+    emp.medical_insurance;
+
+    document.getElementById("d_sodexo").innerText =
+    emp.sodexo_deduction;
+document.getElementById("d_leave_deduction").innerText =
+emp.leave_deduction;
+    document.getElementById("d_deduction").innerText =
+    emp.total_deductions;
+
+    document.getElementById("d_net").innerText =
+    emp.net_pay;
+
+    document.getElementById("d_bank").innerText =
+    emp.bank_name;
+
+    document.getElementById("d_account").innerText =
+    emp.bank_account;
+
+}
+
+
+function downloadPDF(){
+
+    window.print();
+
+}
+
+</script>
+
+</body>
+</html>
